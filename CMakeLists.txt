@@ -268,13 +268,10 @@ if(ZLIB_INSTALL)
             RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
             ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
             LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+        if(COMMAND xpAlias)
+            xpAlias(ZLIB::ZLIB zlibstatic)
+        endif()
         if(COMMAND xpExternPackage)
-            string(JOIN "\n" ALIASES
-              "if(NOT TARGET ZLIB::ZLIB)"
-              "  add_library(ZLIB::ZLIB ALIAS ${PROJECT_NAME}::zlibstatic)"
-              "endif()"
-              ""
-              )
             xpExternPackage(EXPORT zlibStaticExport TARGETS_FILE ZLIB-static
               LIBRARIES zlibstatic DEFAULT_TARGETS zlibstatic
               BASE v${PROJECT_VERSION} XPDIFF "patch" DESC "${PROJECT_DESCRIPTION}"
